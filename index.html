@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Ehab | رحلة في عالم البرمجة</title>
+    <meta name="description" content="البورتفوليو الشخصي لـ Mohamed Ehab - مطور واجهات أمامية طموح.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Outfit:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #f43f5e;
+            --background: #0f172a;
+            --glass: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+
+        header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            background: linear-gradient(to right, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            margin-bottom: 6rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            display: block;
+            margin: -6rem auto 2rem;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+            animation: morphing 10s infinite alternate;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to left, var(--primary), transparent);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+        }
+
+        .skill-item i {
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .skill-item strong {
+            display: block;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .contact-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        .contact-btn.facebook:hover {
+            background: #1877F2;
+            border-color: #1877F2;
+            box-shadow: 0 10px 20px rgba(24, 119, 242, 0.3);
+        }
+
+        .contact-btn.youtube:hover {
+            background: #FF0000;
+            border-color: #FF0000;
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .contact-btn.twitter:hover {
+            background: #000000;
+            border-color: #333;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-btn.telegram:hover {
+            background: #0088cc;
+            border-color: #0088cc;
+            box-shadow: 0 10px 20px rgba(0, 136, 204, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes morphing {
+            0% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+
+            50% {
+                border-radius: 50% 50% 30% 70% / 50% 70% 30% 50%;
+            }
+
+            100% {
+                border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%;
+            }
+        }
+
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 99999;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--secondary);
+        }
+
+        /* Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 10002;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        @media (max-width: 768px) {
+
+            .cursor-dot,
+            .cursor-outline {
+                display: none;
+            }
+
+            header {
+                height: 50vh;
+            }
+
+            .container {
+                margin: 2rem auto;
+            }
+
+            .card {
+                padding: 2rem 1.5rem;
+            }
+
+            nav .nav-container {
+                gap: 0.5rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scroll-progress" id="progress-bar"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <header>
+        <h1>مرحباً في عالم Mohamed Ehab 🚀</h1>
+        <p>مطور واجهات أمامية طموح، أسعى لدمج الإبداع مع التكنولوجيا لخلق تجارب ويب استثنائية.</p>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#about">عني</a>
+            <a href="#skills">أهدافي</a>
+            <a href="#contact">تواصل</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="about" class="card">
+            <img src="profile.jpg" alt="صورة المطور" class="profile-img">
+            <h2 style="justify-content: center;">من أنا؟</h2>
+            <p style="text-align: center; font-size: 1.15rem; line-height: 1.8;">
+                مرحباً! أنا <strong>Mohamed Ehab</strong>، وهذا هو مشروعي الأول في رحلتي كـ مطور ويب.
+                أعمل حالياً باستخدام جهازي <strong>HP EliteBook Folio 9470m</strong> لتحويل الأفكار إلى واقع رقمي ملموس،
+                وهذه مجرد البداية لمزيد من الإبداع والتعلم.
+            </p>
+        </section>
+
+        <section id="skills">
+            <h2>أهدافي التعليمية</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <i class="fab fa-html5"
+                        style="font-size: 2.5rem; color: #e34c26; margin-bottom: 1rem; display: block;"></i>
+                    <strong>HTML5</strong>
+                    <p>إتقان بناء هياكل المواقع بمعايير حديثة تضمن الأداء والتوافق الشامل.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-css3-alt"
+                        style="font-size: 2.5rem; color: #264de4; margin-bottom: 1rem; display: block;"></i>
+                    <strong>CSS3</strong>
+                    <p>تصميم واجهات جذابة وحركات انسيابية تجعل المواقع تنبض بالحياة والجمال.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-js"
+                        style="font-size: 2.5rem; color: #f7df1e; margin-bottom: 1rem; display: block;"></i>
+                    <strong>JavaScript</strong>
+                    <p>إضافة التفاعل والذكاء للمواقع لخلق تجربة مستخدم ديناميكية وفريدة.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="card">
+            <h2>تواصل معي</h2>
+            <p style="margin-bottom: 2rem; color: var(--text-muted);">أنا دائماً منفتح للمناقشات التقنية والمشاريع
+                المبتكرة.</p>
+            <div class="contact-methods">
+                <a href="https://www.facebook.com/profile.php?id=61584793597084" target="_blank"
+                    rel="noopener noreferrer" class="contact-btn facebook"><i class="fab fa-facebook-f"></i> فيسبوك</a>
+                <a href="https://www.youtube.com/@momoehhab" target="_blank" rel="noopener noreferrer"
+                    class="contact-btn youtube"><i class="fab fa-youtube"></i> يوتيوب</a>
+                <a href="https://x.com/momoxx77x77" target="_blank" rel="noopener noreferrer"
+                    class="contact-btn twitter"><i class="fab fa-x-twitter"></i> تويتر (X)</a>
+                <a href="https://t.me/momogamer21" target="_blank" rel="noopener noreferrer"
+                    class="contact-btn telegram"><i class="fab fa-telegram-plane"></i> تيليجرام</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 جميع الحقوق محفوظة | مطور المستقبل</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem;">صُنع بكل حب باستخدام Google Antigravity</p>
+    </footer>
+
+
+    <script>
+        // Scroll Progress Bar
+        window.onscroll = function () {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Custom Cursor
+        const dot = document.getElementById("cursor-dot");
+        const outline = document.getElementById("cursor-outline");
+
+        window.addEventListener("mousemove", (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            dot.style.left = `${posX}px`;
+            dot.style.top = `${posY}px`;
+
+            outline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Hover Effect for links
+        document.querySelectorAll('a, button').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                outline.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                outline.style.background = 'rgba(168, 85, 247, 0.1)';
+            });
+            link.addEventListener('mouseleave', () => {
+                outline.style.transform = 'translate(-50%, -50%) scale(1)';
+                outline.style.background = 'transparent';
+            });
+        });
+    </script>
+    <script src="wave.js"></script>
+</body>
+
+</html>
